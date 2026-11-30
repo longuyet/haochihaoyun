@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="images/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<title>好吃好運</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="viewport"><div class="walls" aria-hidden="true"><img class="wl" src="images/tuong_trai.svg" alt=""><img class="wr" src="images/tuong_phai.svg" alt=""><canvas class="dark2" id="dark2" aria-hidden="true"></canvas></div><main class="frame" id="frame">
+ <img class="a bg" src="images/bg_1.svg" alt="">
+ <img class="a pane pane-l" src="images/cua_trai_1.svg" alt="">
+ <img class="a pane pane-r" src="images/cua_phai_1.svg" alt="">
+ <img class="a fx" id="fx" src="images/door_1.svg" alt="">
+
+ <button class="lantern l1" data-go="faq.html"   aria-label="常見問題"><img src="images/den_long_1.svg" alt=""><span class="tip" data-t="faq">常見問題</span></button>
+ <button class="lantern l2" data-go="about.html" aria-label="關於我"><img src="images/den_long_1.svg" alt=""><span class="tip" data-t="about">關於我</span></button>
+ <!-- Chọn sớ -->
+ <div class="books" id="books">
+  <button class="book b-do"   data-so="do"   style="--i:0" aria-label="紅"><i></i></button>
+  <button class="book b-vang" data-so="vang" style="--i:2" aria-label="黃"><i></i></button>
+  <button class="book b-xanh" data-so="xanh" style="--i:1" aria-label="綠"><i></i></button>
+  <button class="book b-tim"  data-so="tim"  style="--i:3" aria-label="紫"><i></i></button>
+ </div>
+
+ <!-- Lắc quẻ: ống = ong_back + que + ong_front -->
+ <p class="hint2" id="hint2"></p>
+ <div class="ong" id="ong"><div class="ongin" id="ongin">
+  <div class="o-sh"></div>
+  <img class="o-back" src="images/ong_back.svg" alt="">
+  <img class="stk" src="images/que_01.svg" alt="" style="--x:76.7px;--y:239.1px;--r:-8.38deg">
+  <img class="stk" src="images/que_02.svg" alt="" style="--x:107.6px;--y:200.4px;--r:3.82deg">
+  <img class="stk" src="images/que_03.svg" alt="" style="--x:132.9px;--y:255.7px;--r:1.24deg">
+  <img class="stk" src="images/que_01.svg" alt="" style="--x:207.9px;--y:257.5px;--r:-3.98deg">
+  <img class="stk" src="images/que_02.svg" alt="" style="--x:160.5px;--y:296.9px;--r:-.28deg">
+  <img class="stk" src="images/que_03.svg" alt="" style="--x:205.7px;--y:226.9px;--r:8.46deg">
+  <img class="o-front" src="images/ong_front.svg" alt="">
+ </div><button class="ongbtn" id="ongbtn" aria-label="搖籤"></button></div>
+ <div class="ctl" id="ctl"><input id="num" type="number" min="1" step="1" inputmode="numeric" aria-label="搖幾次"><button class="fbtn okbtn" id="ok" type="button" data-btn="ok"></button></div>
+
+ <!-- Kết quả -->
+ <div class="result" id="result"></div>
+ <button class="fbtn againbtn" id="again" data-btn="again"></button>
+
+ <!-- Quẻ nghịch (ketqua_nghich): 2 khung hình lặp + 2 bong bóng -->
+ <div class="bonk" id="bonk">
+  <div class="nl fa"><img src="images/nghich-monk.png" alt=""><img src="images/nghich-dog.png" alt=""></div>
+  <div class="nl fb"><img src="images/nghich-hit.png" alt=""></div>
+  <img class="bst1" src="images/shengqi.svg" alt="神靈已發怒">
+  <img class="bst2" src="images/naughty.svg" alt="OMG You're so NAUGHTY!">
+  <button class="fbtn againbtn2" id="retry" data-btn="retry"></button>
+ </div>
+ <!-- ketqua_nghich2 / 3: bong bóng cảnh báo ở màn lắc quẻ -->
+ <img class="wbub" id="bw1" src="images/again.svg" alt="神明正在注視著你呢！！">
+ <img class="wbub" id="bw2" src="images/againx2.svg" alt="有本事的話，再試一次看看？！">
+ <div class="wfold rf" id="rfold"></div>
+ <!-- Viết sớ (giữ lại phòng trường hợp cần dùng sau) -->
+ <div class="wfold" id="wfold"></div>
+ <textarea class="wish" id="wish" maxlength="120" aria-label="心願"></textarea>
+ <button class="fbtn burnbtn" id="burnbtn" data-btn="burn"></button>
+ <canvas class="burncv" id="burncv"></canvas>
+ <!-- Video phạt: lần thứ 3 nhập > 10 -->
+ <div class="vid" id="vid"><video id="vidEl" playsinline preload="auto" src="media/bibbidi.mp4"></video></div>
+
+ <button class="fbtn start" id="start" type="button" data-btn="start"></button>
+ <div class="flash" id="flash"></div>
+ <canvas class="dark" id="dark" aria-hidden="true"></canvas>
+ <div class="hint" id="hint">移動滑鼠（或拖動手指），用香照亮四周</div>
+</main>
+<button class="mute" id="mute" aria-label="sound">🔊</button>
+<canvas class="smoke" id="smoke" aria-hidden="true"></canvas>
+<div class="incense" id="incense" hidden aria-hidden="true"><img src="images/cursor.svg" alt=""><i class="ember"></i></div>
+</div><script src="noi-dung.js"></script><script src="script.js"></script></body></html>
