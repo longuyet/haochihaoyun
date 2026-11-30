@@ -1,12 +1,12 @@
 // ===== Chữ trên các nút (sửa ở đây, không cần xuất ảnh nút mới) =====
 const BTN = {
   start: "Start",   // nút đầu trang
-  burn:  "燒紙錢",   // nút ở màn hóa sớ (màn này chưa dựng)
+  burn:  "許個願",   // nút ở màn hóa sớ
   ok:    "確認",     // nút xác nhận cạnh ô nhập số lần lắc
   shake: "搖晃",     // nút ở màn lắc quẻ
   again: "抽新卦",   // nút sau khi ra quẻ
   retry: "會乖乖",   // nút ở màn thầy chùa gõ đầu
-  rec:   "推薦餐點：", // chữ trong viên thuốc rec (+ tên món)
+  rec:   "推薦餐點：", // chữ trong viên thuốc rec
   map:   "推薦地點", // link Google Maps
 };
 
